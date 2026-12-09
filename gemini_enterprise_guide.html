@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemini Enterprise 첫걸음 가이드</title>
+<style>
+:root{color-scheme:light;--bg:#f6f7f9;--sf:#fff;--ink:#101828;--mut:#475467;--ln:#e4e7ec;--ac:#1a73e8;--as:#eaf2fe;--hv:#f1f3f6;--wn:#fff6df;--wl:#f1d391;--sh:0 1px 2px rgba(16,24,40,.05),0 12px 32px -12px rgba(16,24,40,.14)}
+html[data-theme="dark"]{--bg:#0e1116;--sf:#171b22;--ink:#eef1f6;--mut:#98a2b3;--ln:#2a3039;--ac:#7aa7ff;--as:#1b2a45;--hv:#1f242d;--wn:#2f2810;--wl:#7d6320;--sh:0 12px 32px -12px rgba(0,0,0,.6);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 20px 56px}
+.top h1{margin:0;font-size:28px;letter-spacing:-.02em}
+.top p{margin:8px 0 0;color:var(--mut);font-size:15px}
+.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);gap:22px;margin-top:10px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.app{background:var(--sf);border-radius:18px;box-shadow:var(--sh);border:1px solid var(--ln);overflow:hidden;display:grid;grid-template-columns:210px 1fr;min-height:520px}
+@media(max-width:620px){.app{grid-template-columns:1fr}}
+.sb{background:var(--bg);border-right:1px solid var(--ln);padding:14px 10px;display:flex;flex-direction:column;gap:2px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600;padding:2px 8px 14px}
+.brand i{width:20px;height:20px;border-radius:6px;background:conic-gradient(from 200deg,#4285f4,#9b72f2,#4285f4)}
+.hs{position:relative;border-radius:10px;transition:background .15s}
+.hs:hover{background:var(--hv)}
+.hs.on{background:var(--as);color:var(--ac);box-shadow:inset 0 0 0 1.5px var(--ac)}
+.hs::after{content:"";position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--ac);opacity:.55}
+.hs.on::after{opacity:0}
+.nv{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;text-align:left;font-size:15px}
+.sep{height:10px}
+.dot{width:18px;height:18px;border-radius:50%;flex:none}
+.me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px 8px 0;border-top:1px solid var(--ln)}
+.av{width:28px;height:28px;border-radius:50%;background:#e8541e;color:#fff;font-size:11px;display:grid;place-items:center;font-weight:700}
+.me span{flex:1;font-size:14px}
+.main{padding:48px 28px 28px;display:flex;flex-direction:column;align-items:center}
+.main h2{margin:30px 0 22px;font-size:26px;font-weight:600;letter-spacing:-.02em}
+.comp{width:100%;max-width:520px;border:1px solid var(--ln);border-radius:20px;padding:12px 14px;background:var(--sf);box-shadow:0 2px 10px -4px rgba(16,24,40,.12)}
+.ph{display:block;width:100%;text-align:left;color:var(--mut);padding:8px 6px 18px;font-size:15.5px;border-radius:10px}
+.tools{display:flex;align-items:center;gap:4px}
+.tools .sp{flex:1}
+.ib{padding:7px 9px;display:flex;align-items:center;gap:4px;font-size:13.5px}
+.ban{width:100%;max-width:520px;margin-top:12px;display:flex;align-items:center;gap:6px;background:var(--hv);border-radius:14px;padding:6px 8px}
+.ban .hs{flex:1}
+.nb{width:100%;max-width:520px;margin-top:34px}
+.nb .hs{display:inline-block}
+.nb .nv{font-weight:600}
+.nb u{color:var(--ac);text-decoration:none;font-weight:500;margin-left:6px}
+.pn{background:var(--sf);border:1px solid var(--ln);border-radius:18px;box-shadow:var(--sh);padding:24px;position:sticky;top:16px}
+@media(max-width:900px){.pn{position:static}}
+.pn h3{margin:0 0 10px;font-size:21px;line-height:1.4;letter-spacing:-.01em}
+.pn{font-size:16px;line-height:1.9;word-break:keep-all}.pn p{margin:14px 0}.pn ul{margin:14px 0;padding-left:22px}.pn li{margin:12px 0}.sl{display:block;height:.55em}
+.tag{display:inline-block;font-size:12px;background:var(--wn);border:1px solid var(--wl);border-radius:999px;padding:1px 10px;margin:6px 0}
+.ex{background:var(--as);border-radius:10px;padding:11px 15px;font-size:15px;line-height:1.85;margin:14px 0}
+.wn{background:var(--wn);border:1px solid var(--wl);border-radius:10px;padding:11px 15px;font-size:15px;line-height:1.85;margin:14px 0}
+.src{display:inline-block;margin-top:12px;font-size:14.5px;color:var(--ac);text-decoration:none;font-weight:500}
+.src:hover{text-decoration:underline}
+.sec{margin-top:14px}
+.sec h4{margin:0 0 4px;font-size:18px}.sec>p{margin:0 0 14px;color:var(--mut);font-size:15px}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tab{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,box-shadow .15s}
+.tab:hover{border-color:var(--ac);box-shadow:var(--sh)}
+.tab.on{border-color:var(--ac);background:var(--as)}
+.tab svg{color:var(--ac);width:22px;height:22px}
+.tab b{font-size:15.5px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:10px 0}
+.grid2 div{border:1px solid var(--ln);border-radius:10px;padding:11px 14px;font-size:15px;line-height:1.7}
+.grid2 b{display:block;color:var(--ac);margin-bottom:2px}
+footer{margin-top:34px;color:var(--mut);font-size:13.5px;line-height:1.7}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.tg{display:inline-flex;background:var(--sf);border:1px solid var(--ln);border-radius:999px;padding:3px;gap:2px;box-shadow:var(--sh)}
+.tg button{display:flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;font-size:14px;color:var(--mut)}
+.tg button[aria-pressed=true]{background:var(--ac);color:#fff}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{--h:600px}
+.app{height:var(--h);min-height:0}
+.pn{height:var(--h);overflow-y:auto}
+@media(max-width:900px){.pn{height:auto;max-height:70vh}}
+@media(max-width:620px){.app{height:auto}}
+.tabs{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tab{flex-direction:row;align-items:center;gap:10px;padding:10px 14px}
+.tab svg{width:18px;height:18px}
+.tab b{font-size:14.5px;line-height:1.35;word-break:keep-all}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><div><h1>Gemini Enterprise 첫걸음 가이드</h1><p>실제 화면의 메뉴를 눌러 보세요. 오른쪽에 설명이 나타납니다. · 사내 입문자용 · IT전략팀 · 2026.12</p></div>
+<div class="tg" role="group" aria-label="화면 모드"><button id="bl" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>밝게</button><button id="bd" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>어둡게</button></div></div>
+
+<div class="layout">
+ <section class="app" aria-label="Gemini Enterprise 화면 예시">
+  <nav class="sb" aria-label="왼쪽 메뉴">
+   <div class="brand"><i></i>Gemini Enterprise</div>
+   <div class="hs"><button class="nv" data-k="newchat"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>새 채팅</button></div>
+   <div class="hs"><button class="nv" data-k="inbox"><svg viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></svg>수신함</button></div>
+   <div class="hs"><button class="nv" data-k="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>검색</button></div>
+   <div class="hs"><button class="nv" data-k="library"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>라이브러리</button></div>
+   <div class="hs"><button class="nv" data-k="projects"><svg viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/></svg>프로젝트</button></div>
+   <div class="hs"><button class="nv" data-k="skills"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>스킬</button></div>
+   <div class="sep"></div>
+   <div class="hs"><button class="nv" data-k="agents"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/></svg><span style="flex:1">에이전트</span><svg viewBox="0 0 24 24" style="width:15px"><path d="m9 18 6-6-6-6"/></svg></button></div>
+   <div class="hs"><button class="nv" data-k="notebook"><span class="dot" style="background:radial-gradient(circle,#fff 25%,#4a8df5 28%)"></span>Gemini Notebook</button></div>
+   <div class="hs"><button class="nv" data-k="dr"><span class="dot" style="background:radial-gradient(circle,#0f766e 35%,#14b8a6 38%)"></span>Deep Research</button></div>
+   <div class="me"><div class="av">IT</div><span>IT전략팀</span><div class="hs" style="margin-right:-2px"><button class="ib" data-k="settings" aria-label="설정"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></button></div></div>
+  </nav>
+  <div class="main">
+   <div class="hs"><button class="ib" data-k="banner" style="display:none"></button></div>
+   <h2>일 좀 해 볼까요!</h2>
+   <div class="comp">
+    <div class="hs"><button class="ph" data-k="input">Gemini Enterprise에게 물어보기</button></div>
+    <div class="tools">
+     <div class="hs"><button class="ib" data-k="attach" aria-label="추가"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+     <div class="hs"><button class="ib" data-k="tc" aria-label="도구와 커넥터"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button></div>
+     <div class="hs"><button class="ib" data-k="tc" aria-label="도구와 커넥터"><svg viewBox="0 0 24 24"><path d="M14 4a2 2 0 1 0-4 0v1H6v4h1a2 2 0 1 1 0 4H6v4h4v-1a2 2 0 1 1 4 0v1h4v-4h1a2 2 0 1 0 0-4h-1V5h-4z"/></svg></button></div>
+     <span class="sp"></span>
+     <div class="hs"><button class="ib" data-k="model">Auto<svg viewBox="0 0 24 24" style="width:15px"><path d="m6 9 6 6 6-6"/></svg></button></div>
+     <div class="hs"><button class="ib" data-k="mic" aria-label="음성 입력"><svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></svg></button></div>
+    </div>
+   </div>
+   <div class="ban"><div class="hs"><button class="nv" data-k="banner"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/></svg>신규: Gemini 3.8 Flash 사용해 보기</button></div><svg viewBox="0 0 24 24" style="width:16px;color:var(--mut)"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
+   <div class="nb"><div class="hs"><button class="nv" data-k="notebooks">Notebooks<u>더보기</u></button></div></div>
+  </div>
+ </section>
+ <aside class="pn" id="pn" aria-live="polite"></aside>
+</div>
+
+<section class="sec">
+ <h4>더 알아보기</h4><p>메뉴만으로는 부족한 내용을 순서대로 정리했습니다.</p>
+ <div class="tabs" id="tabs"></div>
+</section>
+</div>
+
+<script>
+var D="https://docs.cloud.google.com/gemini/enterprise/docs/";
+var C={
+home:{t:"메뉴를 눌러 보세요",b:"<p>왼쪽 화면의 메뉴와 입력창의 버튼을 누르면 이 자리에 설명이 나타납니다. 파란 점이 있는 곳이 눌러볼 수 있는 곳입니다.</p><p>Gemini Enterprise는 회사 업무를 지원하는 안전한 기업용 AI 작업 공간입니다. 대화, 보고서 초안, 슬라이드 기획, 공개 정보 조사, 반복 업무를 맡기는 나만의 AI 담당자(에이전트)까지 쓸 수 있습니다.</p><div class='ex'><b>접속</b> IT 관리자에게 받은 링크를 Chrome(권장)으로 열고, 회사 공식 업무 계정으로 로그인하세요. 오류가 나면 IT전략팀에 문의하세요.</div>",l:D+"get-started"},
+newchat:{t:"새 채팅",b:"<p>새 대화를 시작합니다. 주제가 바뀌면 새 채팅으로 시작하는 것이 좋습니다. 대화가 길어지면 응답이 느려질 수 있습니다.</p><div class='wn'><b>대화 보존</b> 대화방은 관리자가 정한 기간이 지나면 자동 삭제됩니다. 기준은 <b>생성일</b>이며, 최근에 이어서 대화했어도 삭제됩니다. 우리 회사는 60일입니다. 중요한 결과물은 복사하거나 Canvas 내보내기로 PC에 보관하세요.</div>",l:D+"assistant-chat"},
+inbox:{t:"수신함",b:"<p>에이전트 활동을 한곳에서 확인하고 관리하는 공간입니다. 사용자 입력 필요, 오류, 완료로 구분된 알림으로 오래 걸리는 에이전트 작업의 진행 상황을 볼 수 있습니다.</p>",l:"https://cloud.google.com/blog/products/ai-machine-learning/whats-new-in-gemini-enterprise"},
+search:{t:"검색",b:"<p>지난 대화를 검색합니다.</p>",l:D+"assistant-organize"},
+library:{t:"라이브러리",b:"<p>생성한 이미지와 동영상을 모아 보는 곳입니다. 이미지·동영상으로 나눠 보고, 설명을 입력해 검색하거나 다운로드할 수 있습니다.</p><p>이미지·동영상 생성은 관리자가 켠 경우에 사용할 수 있습니다.</p>",l:D+"assistant-analyze"},
+projects:{t:"프로젝트",b:"<p>내 업무나 팀 협업을 위한 전용 지식 공간입니다. 자료와 메모를 올려 두고 그 범위 안에서 여러 대화를 이어가며, 팀원을 초대할 수 있습니다.</p><p>관리자가 기능을 켠 경우에 사용할 수 있습니다.</p>",l:D+"projects"},
+skills:{t:"스킬 (Skills)",b:"<p>자주 쓰는 업무 지침과 서식을 저장해 두고 꺼내 쓰는 보관함입니다. 스킬을 직접 만들고, 다른 사람이 공유한 스킬을 가져와 쓸 수 있습니다.</p><p>만드는 방법은 아래 <b>스킬·에이전트 만들기</b>에서 확인하세요.</p>",l:D+"skills"},
+agents:{t:"에이전트 (Agents)",b:"<p>Google이 제공하는 전문 에이전트(예: Deep Research), 동료가 공유한 에이전트, 내가 만든 에이전트를 모아 보는 공간입니다. 자주 쓰는 에이전트는 핀으로 고정되어 아래에 나타납니다.</p><p>대화 중 <b>@</b>를 입력해 에이전트를 불러올 수도 있습니다.</p>",l:D+"agent-gallery"},
+notebook:{t:"Gemini Notebook",b:"<p>내 메모와 자료를 모아 정보를 요약하고, 아이디어를 정리하고, 글을 쓰는 데 도움을 받는 AI 리서치·지식 비서입니다.</p>",l:D+"access-notebooklm"},
+dr:{t:"Deep Research",b:"<p>방대한 공개 정보를 조사해 인용이 포함된 보고서를 만들어 주는 전문 에이전트입니다. 자세한 사용법은 아래 <b>딥리서치·캔버스 100% 활용</b>을 보세요.</p><div class='ex'>@Deep Research 최근 대체육 시장 트렌드 조사해 줘</div>",l:D+"research-assistant"},
+settings:{t:"설정",b:"<p>직무와 선호하는 답변 스타일 등을 개인화합니다.</p><p><b>경로</b> 설정 → 개인화 → 프로필에 실제 직무, 담당 업종, 주로 쓰는 비즈니스 용어를 등록해 두면 긴 설명 없이도 내 업무에 맞는 답변을 받을 수 있습니다.</p>",l:D+"configure-personalization"},
+input:{t:"질문 입력창",b:"<p>모든 작업의 시작점입니다. 동료에게 부탁하듯 구체적으로 적으세요. 작성 요령은 아래 <b>질문 잘하는 꿀팁</b>에 있습니다.</p><p><b>@</b>를 입력하면 에이전트, 사람, 파일을 불러올 수 있고, <b>/</b>를 입력하면 도구 바로가기와 스킬을 불러올 수 있습니다.</p>",l:D+"assistant-chat"},
+attach:{t:"추가 ( + )",b:"<p>파일을 올려 내용을 요약하거나 분석합니다. 올린 파일을 바탕으로 계산하거나 표·보고서를 만들 수도 있습니다.</p>",l:D+"assistant-chat"},
+tc:{t:"도구 · 커넥터",b:"<p><b>도구(Tools)</b>를 누르면 웹 검색, Deep Research, 이미지·동영상 생성 같은 바로가기 목록이 나옵니다.</p><p><b>커넥터(데이터)</b> 선택 아이콘으로는 답변에 사용할 데이터 소스를 고르거나 해제합니다. 아이콘 모양은 화면 버전에 따라 다를 수 있습니다.</p>",l:D+"assistant-analyze"},
+model:{t:"모델 선택 (Auto)",b:"<ul><li><b>Auto (기본)</b> 질문의 복잡도에 맞는 모델을 AI가 자동 선택</li><li><b>Flash</b> 빠르고 가벼운 일상 질문, 간단한 요약</li><li><b>Pro</b> 복잡한 추론, 전문 보고서, 대용량 정보 종합</li></ul><p>관리자가 모델 선택기를 켠 경우에 보입니다. 우리 회사는 활성화되어 있습니다.</p>",l:D+"assistant-chat"},
+mic:{t:"음성 입력",b:"<p>마이크를 눌러 말하면 글자로 바뀌어 입력창에 들어갑니다. 녹음은 저장되지 않으며, 전송 전에 내용을 고칠 수 있습니다.</p><p>처음 쓸 때 브라우저가 마이크 권한을 물으면 허용하세요.</p>",l:D+"assistant-chat"},
+banner:{t:"새 소식 배너",b:"<p>새로 추가된 모델이나 기능을 알려 주는 안내입니다. 오른쪽 X를 누르면 닫을 수 있습니다.</p>",l:D+"get-started"},
+notebooks:{t:"Notebooks",b:"<p>내가 만든 Gemini Notebook이 이곳에 모입니다. 더보기를 누르면 전체 목록을 볼 수 있습니다.</p>",l:D+"access-notebooklm"}
+};
+var T=[
+{n:"기능 고르기",i:"M3 5h18M3 12h18M3 19h18",t:"어떤 업무에 어떤 기능을 쓸까?",b:"<div class='grid2'><div><b>일반 대화</b>단순 질문, 번역, 간단한 요약·초안. 입력창에 바로 작성</div><div><b>Deep Research</b>방대한 공개 정보 조사와 보고서. 에이전트 메뉴에서 실행하거나 @Deep Research</div><div><b>캔버스</b>기획서·보고서·슬라이드 공동 작성. 도구에서 Canvas 선택</div><div><b>스킬</b>주간 보고서, 이메일 답장 초안 등 반복 작업. 등록 후 /스킬명</div><div><b>에이전트</b>특정 업무를 맡는 가상 비서. + New agent로 생성</div></div>",l:D+"get-started"},
+{n:"입력창 사용법",i:"M4 6h16M4 12h10M4 18h6",t:"입력창 사용법",b:"<ul><li><b>@</b> 에이전트, 사람, 파일을 대화에 불러옵니다. 스킬도 @로 부를 수 있습니다.<div class='ex'>@Deep Research 최근 대체육 시장 트렌드 조사해 줘</div></li><li><b>/</b> Canvas 같은 도구 바로가기와 저장해 둔 스킬을 불러옵니다.<div class='ex'>/보고서양식 회의 메모 정리해 줘</div></li></ul>",l:D+"assistant-chat"},
+{n:"질문 잘하는 꿀팁",i:"M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z",t:"질문 잘하는 법 (업무용 프롬프트 공식)",b:"<p>실제 동료에게 부탁하듯 구체적으로 지시하세요.</p><div class='grid2'><div><b>① 누구로서 (페르소나)</b>“너는 식품 트렌드를 분석하는 마케팅 전문가야.”</div><div><b>② 무엇을 (작업)</b>“아래 원문 정보를 비교 분석해서 요약해 줘.”</div><div><b>③ 왜·어떤 상황 (맥락)</b>“팀 주간 회의 때 공유할 참고 자료야.”</div><div><b>④ 어떻게 (형식)</b>“개조식 표로, 한 페이지 분량, 격식 있게.”</div></div><p><b>이어서 다듬기</b> 한 번에 완벽한 답을 기대하지 마세요.</p><ul><li>길이: “핵심만 3줄로 요약해 줘”</li><li>형식: “이 내용을 깔끔한 표로 변환해 줘”</li><li>어조: “경영진 보고용으로 격식 있고 정중하게 바꿔 줘”</li></ul>",l:D+"assistant-chat"},
+{n:"딥리서치·캔버스 100% 활용",i:"M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5",t:"딥리서치 & 캔버스 활용법",b:"<p><b>Deep Research</b></p><ul><li>왼쪽 메뉴에서 Deep Research를 열거나 대화창에 @Deep Research를 입력합니다.</li><li><b>Sources(소스)</b>에서 조사에 포함할 자료를 고릅니다. Google Search 결과도 포함할 수 있습니다.</li><li>주제를 입력하면 조사 계획(Research Plan)이 먼저 나옵니다. 계획을 수정한 뒤 <b>Start Research</b>를 누르면 보고서 작성이 시작됩니다.</li></ul><p><b>Canvas</b></p><ul><li>도구에서 Canvas를 선택하고 “신제품 기획서 작성해 줘”처럼 요청하면 오른쪽에 편집기가 열립니다.</li><li>텍스트를 직접 수정하거나, 문장을 드래그해 나타나는 <b>Ask Gemini</b>에 명령해 그 부분만 다시 쓸 수 있습니다.</li><li>하단 슬라이더로 길이와 어조를 조절합니다.</li><li>오른쪽 상단 <b>내보내기</b>: 문서는 Word·PDF, 슬라이드는 PowerPoint·PDF로 저장합니다. 우리 회사는 Google Docs·Slides 내보내기가 차단되어 있습니다.</li></ul>",l:D+"research-assistant"},
+{n:"스킬·에이전트 만들기",i:"M12 5v14M5 12h14",t:"반복 업무를 하나로: 스킬 & 에이전트",b:"<p>매번 같은 프롬프트를 복사해 붙이고 있다면 활용해 보세요.</p><p><b>스킬 만들기</b></p><ul><li>스킬 메뉴 → ＋ → <b>Create skill with Gemini</b></li><li>이름(예: weekly-report), 설명(어떤 업무에 쓰는지), Instructions(작성 템플릿·지침)를 쓰고 <b>Save</b></li><li>사용: 입력창에 /weekly-report 입력</li></ul><p><b>에이전트 만들기</b></p><ul><li>에이전트 메뉴 → <b>+ New agent → Chat agent</b></li><li>목적, 행동 범위, 제약을 채팅으로 설명합니다. 예: “너는 업무 개선 제안서 피드백을 맡는 전문 심사역이야.”</li><li>미리보기로 테스트한 뒤 <b>Create</b>를 눌러야 완료됩니다. 누르지 않고 나가면 초안(Draft)으로 남습니다.</li><li>사용: 에이전트 방에서 대화하거나 @에이전트명으로 호출</li></ul>",l:D+"skills"},
+{n:"행동 원칙",i:"M5 12l5 5L20 7",t:"입문자가 꼭 기억할 5가지",b:"<ul><li><b>지시는 상세하게</b> 역할, 주제, 맥락, 출력 형식을 포함하세요.</li><li><b>이어서 점진적으로 다듬기</b> 피드백을 주며 고도화하세요.</li><li><b>직접 검증하기</b> AI 답변은 ‘초안’입니다. 의사결정·외부 배포 전에 수치와 사실관계를 반드시 확인하세요.</li><li><b>대화 보존 기간 의식하기</b> 중요한 자료는 생성일 기준 60일 이내에 복사하거나 Canvas 내보내기로 보관하세요.</li><li><b>DRM 보안 가이드 준수</b> 사내 자료는 보안 환경을 고려해 사용하세요.</li></ul>",l:D+"assistant-chat"}
+];
+var P=document.getElementById("pn");
+function show(o,el){
+ P.innerHTML="<h3>"+o.t+"</h3>"+o.b.replace(/\.\s+(?=\S)/g,".<i class='sl'></i>")+"<a class='src' href='"+o.l+"' target='_blank' rel='noopener'>공식 문서 보기 ↗</a>";
+ document.querySelectorAll(".on").forEach(function(e){e.classList.remove("on")});
+ if(el)el.classList.add("on");
+}
+document.querySelectorAll("[data-k]").forEach(function(b){b.onclick=function(){show(C[b.dataset.k],b.closest(".hs")||b)}});
+var tb=document.getElementById("tabs");
+T.forEach(function(o){var b=document.createElement("button");b.className="tab";b.innerHTML="<svg viewBox='0 0 24 24'><path d='"+o.i+"'/></svg><b>"+o.n+"</b>";b.onclick=function(){show(o,b);P.scrollIntoView({behavior:"smooth",block:"nearest"})};tb.appendChild(b)});
+show(C.home);
+function th(d){document.documentElement.setAttribute("data-theme",d?"dark":"light");document.getElementById("bl").setAttribute("aria-pressed",!d);document.getElementById("bd").setAttribute("aria-pressed",d)}
+document.getElementById("bl").onclick=function(){th(false)};document.getElementById("bd").onclick=function(){th(true)};th(false);
+</script>
+</body>
+</html>
